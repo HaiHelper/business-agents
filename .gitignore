@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+queue/
+output/
+*.log
+.DS_Store

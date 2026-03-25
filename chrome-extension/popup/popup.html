@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaiHelper Agent</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a3e;
+    }
+    .logo { font-size: 18px; font-weight: 700; color: #7c6af7; }
+    .subtitle { font-size: 11px; color: #666; }
+    .url-bar {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .section-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    button {
+      background: #1a1a2e;
+      border: 1px solid #2a2a3e;
+      color: #ccc;
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    button:hover { background: #252545; border-color: #7c6af7; color: #fff; }
+    button .icon { display: block; font-size: 18px; margin-bottom: 4px; }
+    button .label { font-size: 11px; font-weight: 600; }
+    button .desc { font-size: 10px; color: #666; margin-top: 2px; }
+    .status {
+      background: #1a1a2e;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      min-height: 60px;
+      color: #888;
+      border: 1px solid #2a2a3e;
+    }
+    .status.success { border-color: #2d6a4f; color: #52b788; }
+    .status.error { border-color: #6a2d2d; color: #e63946; }
+    .status.loading { color: #7c6af7; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="logo">HaiHelper</div>
+      <div class="subtitle">Business Agent</div>
+    </div>
+  </div>
+
+  <div class="url-bar" id="currentUrl">Loading...</div>
+
+  <div class="section-title">Run Agent on This Page</div>
+  <div class="btn-grid">
+    <button id="btnSEO">
+      <span class="icon">🔍</span>
+      <span class="label">SEO Audit</span>
+      <span class="desc">Analyse meta + headings</span>
+    </button>
+    <button id="btnScrape">
+      <span class="icon">📄</span>
+      <span class="label">Scrape Content</span>
+      <span class="desc">Extract for training docs</span>
+    </button>
+    <button id="btnContent">
+      <span class="icon">✍️</span>
+      <span class="label">Gen Content</span>
+      <span class="desc">Draft based on this page</span>
+    </button>
+    <button id="btnSocial">
+      <span class="icon">📱</span>
+      <span class="label">Social Post</span>
+      <span class="desc">Draft post about this</span>
+    </button>
+  </div>
+
+  <div class="section-title">Status</div>
+  <div class="status" id="status">Select an action above to run an agent on the current page.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
